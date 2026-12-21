@@ -982,6 +982,12 @@
 .oh .man {
   object-fit: contain;
   object-position: center bottom;
+  /* Feather the shoulders into the actual backdrop, leaving the neck opaque. */
+  mask-image:
+    linear-gradient(to bottom, #000 90%, #000c 93%, #0003 97%, transparent 99%),
+    radial-gradient(ellipse 43% 21% at 0% 100%, transparent 25%, #0005 52%, #000e 84%, #000 100%),
+    radial-gradient(ellipse 48% 18% at 100% 100%, transparent 30%, #0006 62%, #000 100%);
+  mask-composite: intersect;
 }
 .oh .scene,
 .oh .lines {
