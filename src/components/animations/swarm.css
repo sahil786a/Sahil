@@ -1,0 +1,142 @@
+/* Included in the initial stylesheet. Opacity preserves flow and anchor positions.
+   With scripting disabled the rule never applies. If the bundle fails, the
+   zero-duration animation releases the blank canvas after the startup grace period. */
+@keyframes swarm-fail-open {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-swarm-section]:not([data-swarm-state]) {
+    animation: swarm-fail-open 0s 8s both;
+  }
+  [data-swarm-state="idle"] {
+    opacity: 0;
+  }
+  [data-swarm-state="building"] {
+    border-top-color: transparent;
+    animation: swarm-border 0.6s 3.7s forwards;
+  }
+}
+@keyframes swarm-border {
+  to {
+    border-top-color: var(--line);
+  }
+}
+.swarm-layer {
+  position: absolute;
+  overflow: clip;
+  contain: layout paint style;
+  isolation: isolate;
+  pointer-events: none;
+  user-select: none;
+  z-index: 6;
+  font:
+    500 11px/1.2 "Inter Variable",
+    sans-serif;
+  --selection: #3988ff;
+}
+.swarm-layer * {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.swarm-layer .sw-pointer {
+  z-index: 3;
+  width: 19px;
+  height: 22px;
+  color: var(--ink-cursor);
+}
+.sw-pointer svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 1px #0002);
+}
+.sw-pointer span {
+  top: 18px;
+  left: 15px;
+  border-radius: 3px 7px 7px 7px;
+  background: currentColor;
+  box-shadow: 0 2px 5px #19183016;
+  padding: 4px 7px;
+  white-space: nowrap;
+}
+.sw-pointer span::after {
+  content: attr(data-role);
+  color: var(--sw-label, white);
+}
+.sw-box {
+  border: 1px solid var(--selection);
+  z-index: 1;
+}
+.sw-box i {
+  width: 6px;
+  height: 6px;
+  background: white;
+  border: 1px solid var(--selection);
+  translate: -50% -50%;
+}
+.sw-box i:nth-child(even) {
+  left: 100%;
+}
+.sw-box i:nth-child(n + 3) {
+  top: 100%;
+}
+.sw-box span {
+  top: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  font:
+    10px/1.2 ui-monospace,
+    monospace;
+  color: white;
+  background: #2876df;
+  border-radius: 3px;
+  white-space: nowrap;
+  padding: 3px 6px;
+}
+.sw-guide {
+  border: 0 dashed #408dff88;
+  border-top-width: 1px;
+}
+.sw-guide.vertical {
+  border-width: 0 0 0 1px;
+}
+.sw-caret {
+  width: 2px;
+  background: #2876df;
+  z-index: 2;
+}
+[data-swarm-state="building"] a {
+  transition: none;
+}
+[data-swarm-state="building"] :focus-visible {
+  opacity: 1 !important;
+  clip-path: none !important;
+}
+@media (max-width: 767px) {
+  .swarm-layer {
+    font-size: 9px;
+  }
+  .swarm-layer .sw-pointer {
+    width: 14px;
+    height: 16px;
+  }
+  .sw-pointer span {
+    top: 13px;
+    left: 11px;
+    padding: 3px 5px;
+  }
+  .sw-box span {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swarm-layer {
+    display: none;
+  }
+}

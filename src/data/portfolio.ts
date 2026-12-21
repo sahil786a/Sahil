@@ -1,0 +1,81 @@
+export const portfolio = {
+  name: "Sahil Ali",
+  brand: "Sahil°",
+  role: "Full Stack Developer",
+  location: "Madhya Pradesh, India",
+  github: "https://github.com/sahil786a",
+  email: "",
+  linkedin: "",
+  resume: "",
+  portrait: "/images/hero/Developer.png",
+  portraitPosition: "50% 50%",
+  portraitAlt: "Temporary monochrome editorial portrait",
+  headline: "Building ideas\ninto digital reality.",
+  subtitle:
+    "I'm Sahil Ali, a Full Stack Developer building modern web applications,\nscalable backend systems, and intelligent digital solutions.",
+  about: [
+    "I'm Sahil Ali, a Full Stack Developer with a background in Computer Science and a strong interest in building practical, scalable digital solutions.",
+    "I work across frontend and backend development, creating responsive interfaces, RESTful APIs, database-driven applications, and business management systems.",
+    "My primary focus is the MERN stack, with an emphasis on clean architecture, reusable components, backend security, and maintainable code. I'm also exploring AI integrations, RAG-based applications, and intelligent automation.",
+    "I enjoy understanding how systems work, solving technical challenges, and transforming ideas into functional products.",
+  ],
+  experience: {
+    company: "DigiRank360",
+    dates: "",
+    title: "",
+    areas: [
+      "Web application development",
+      "Frontend implementation",
+      "Backend API development",
+      "Database integration",
+      "Business workflow development",
+      "Collaborative software development",
+    ],
+  },
+  education: [
+    "Diploma in Computer Science",
+    "Rajiv Gandhi Proudyogiki Vishwavidyalaya, Bhopal",
+    "August 2022 – August 2025",
+  ],
+  process: [
+    [
+      "Understand",
+      "Understand the problem, requirements, users, and expected outcomes.",
+    ],
+    [
+      "Architect",
+      "Plan the application structure, database models, components, and API contracts.",
+    ],
+    [
+      "Develop",
+      "Build maintainable interfaces, reusable components, and structured backend functionality.",
+    ],
+    [
+      "Test & Deploy",
+      "Validate functionality, handle edge cases, improve performance, and prepare the application for deployment.",
+    ],
+  ],
+  topics: [
+    "Next.js architecture",
+    "Retrieval-Augmented Generation",
+    "LangChain and LangGraph",
+    "AI agents",
+    "Backend system design",
+    "CI/CD workflows",
+  ],
+  nav: ["Home", "About", "Projects", "Skills"],
+  cards: [
+    ["React", "Modern interfaces"],
+    ["Next.js", "Web applications"],
+    ["Node.js", "Backend systems"],
+    ["Express.js", "REST APIs"],
+    ["MongoDB", "Database management"],
+    ["JavaScript", "Application logic"],
+    ["Tailwind CSS", "Responsive interfaces"],
+    ["GitHub", "Version control"],
+  ],
+  sides: [
+    ["From concept\nto code.", "Building solutions\nthat make an impact."],
+    ["Let’s build\nsomething great.", "Open to meaningful\ncollaborations."],
+  ],
+};
