@@ -45,6 +45,7 @@ function measure(section: HTMLElement, bounds: DOMRect) {
   const targets: Target[] = [];
   for (const kind of Object.keys(selectors) as Kind[]) {
     section.querySelectorAll<HTMLElement>(selectors[kind]).forEach((el) => {
+      if (el.closest("[data-swarm-section]") !== section) return;
       const block = el.getBoundingClientRect();
       let r = block;
       const lines: DOMRect[] = [];
@@ -83,6 +84,20 @@ function measure(section: HTMLElement, bounds: DOMRect) {
         w: r.width,
         h: r.height,
       });
+    });
+  }
+  if (section.matches("[data-swarm-rows] > article")) {
+    targets.push({
+      kind: "card",
+      el: section,
+      opacity: "1",
+      x: 0,
+      y: 0,
+      w: bounds.width,
+      h: bounds.height,
+      lines: [],
+      blockX: 0,
+      lineHeight: 0,
     });
   }
   return targets;
@@ -421,6 +436,7 @@ export function buildSwarm(
   if (!targets.length || !bounds.height) return;
   const count = Math.min(
     options.cursorCount,
+    section.matches("[data-swarm-rows] > article,.heading") ? 5 : 10,
     innerWidth < 768
       ? 4
       : innerWidth < 1100
@@ -435,12 +451,15 @@ export function buildSwarm(
       : ["style"]
     ).map((attr) => [el, attr, el.getAttribute(attr)] as const),
   );
-  const layer = add(document.body, "swarm-layer", {
-    left: px(bounds.left + scrollX),
-    top: px(bounds.top + scrollY),
-    width: px(bounds.width),
-    height: px(bounds.height),
-  });
+  const local = section.matches(".project");
+  const layer = local
+    ? add(section, "swarm-layer")
+    : add(document.body, "swarm-layer", {
+        left: px(bounds.left + scrollX),
+        top: px(bounds.top + scrollY),
+        width: px(bounds.width),
+        height: px(bounds.height),
+      });
   layer.setAttribute("aria-hidden", "true");
   layer.dataset.section = section.dataset.swarmSection;
   const tl = gsap.timeline({ paused: true });

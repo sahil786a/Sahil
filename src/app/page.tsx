@@ -17,8 +17,8 @@ export default function Home() {
       <main>
         <Hero />
         <SwarmRebuild />
-        <section data-swarm-section="about" id="about" className="wrap split">
-          <div>
+        <section id="about" className="wrap split">
+          <div data-swarm-section="about-intro">
             <Heading
               label="01 / ABOUT ME"
               title="Curiosity drives me.|Code defines me."
@@ -31,7 +31,7 @@ export default function Home() {
               alt="Sunlit workspace with a laptop"
             />
           </div>
-          <div className="bio">
+          <div className="bio" data-swarm-section="about-bio">
             {p.about.map((t) => (
               <p key={t}>{t}</p>
             ))}
@@ -45,13 +45,14 @@ export default function Home() {
             </a>
           </div>
         </section>
-        <section data-swarm-section="skills" id="skills" className="wrap">
+        <section id="skills" className="wrap">
           <Heading
+            swarmId="skills-heading"
             label="02 / TECH STACK"
             title="The tools behind|the things I build."
             sub="A growing collection of technologies I use to build reliable, responsive, and scalable digital products."
           />
-          <div className="bento">
+          <div className="bento" data-swarm-rows="skills-grid">
             {skills.map((s, i) => (
               <article key={s.title}>
                 {i === 3 && <small>Currently exploring</small>}
@@ -69,14 +70,15 @@ export default function Home() {
             ))}
           </div>
         </section>
-        <section data-swarm-section="projects" id="projects" className="wrap">
+        <section id="projects" className="wrap">
           <Heading
+            swarmId="projects-heading"
             label="03 / SELECTED WORK"
             title="Ideas made|into reality."
             sub="A selection of projects that reflect my approach to development, problem-solving, and building practical digital experiences."
           />
           {projects.map((x) => (
-            <Project key={x.title} item={x} />
+            <Project key={x.id} item={x} />
           ))}
         </section>
         <section data-swarm-section="experience" className="wrap split">
@@ -107,12 +109,13 @@ export default function Home() {
             </p>
           </article>
         </section>
-        <section data-swarm-section="process" className="wrap">
+        <section className="wrap">
           <Heading
+            swarmId="process-heading"
             label="06 / MY APPROACH"
             title="Good software starts|with the right approach."
           />
-          <div className="steps">
+          <div className="steps" data-swarm-rows="process-grid">
             {p.process.map(([t, d], i) => (
               <article key={t}>
                 <small>0{i + 1}</small>

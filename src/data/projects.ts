@@ -1,5 +1,6 @@
 export const projects = [
   {
+    id: "restaurant-review",
     title: "Restaurant Review Management System",
     category: "Full Stack Web Application",
     description:
@@ -24,6 +25,7 @@ export const projects = [
     focus: [],
   },
   {
+    id: "multi-client-review",
     title: "Multi-Client Review Management System",
     category: "Backend Engineering / Business Application",
     description:
@@ -55,6 +57,7 @@ export const projects = [
     ],
   },
   {
+    id: "royal-african-pharma",
     title: "Royal African Pharma Limited",
     category: "Healthcare E-commerce Frontend",
     description:
@@ -66,6 +69,7 @@ export const projects = [
     focus: [],
   },
   {
+    id: "ai-sales-agent",
     title: "AI Sales Agent",
     category: "AI Integration / Backend Development",
     description:
@@ -77,6 +81,7 @@ export const projects = [
     focus: [],
   },
   {
+    id: "business-management",
     title: "Business Management Systems",
     category: "Business Automation",
     description:

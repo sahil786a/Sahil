@@ -10,13 +10,13 @@
   }
 }
 @media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-swarm-section]:not([data-swarm-state]) {
+  :is([data-swarm-section], [data-swarm-rows]):not([data-swarm-state]) {
     animation: swarm-fail-open 0s 8s both;
   }
   [data-swarm-state="idle"] {
     opacity: 0;
   }
-  [data-swarm-state="building"] {
+  .wrap[data-swarm-state="building"] {
     border-top-color: transparent;
     animation: swarm-border 0.6s 3.7s forwards;
   }
@@ -139,4 +139,12 @@
   .swarm-layer {
     display: none;
   }
+}
+
+/* Keep a project's overlay inside its own box, including when details expand. */
+.project[data-swarm-state="building"] {
+  position: relative;
+}
+.project > .swarm-layer {
+  inset: 0;
 }

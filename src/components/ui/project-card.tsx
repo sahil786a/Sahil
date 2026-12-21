@@ -8,7 +8,7 @@ export default function Project({
   item: (typeof projects)[number];
 }) {
   return (
-    <article className="project split">
+    <article className="project split" data-swarm-section={`project-${x.id}`}>
       <figure>
         <div className="browser">
           <div>● ● ●</div>

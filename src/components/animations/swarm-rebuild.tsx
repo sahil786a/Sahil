@@ -16,16 +16,39 @@ export default function SwarmRebuild({
   // Preserve an in-flight section clock across those effect lifetimes.
   const running = useRef(new Map<HTMLElement, () => void>());
   useLayoutEffect(() => {
+    // Discover boundaries once. Animation targets are collected inside each unit.
+    const grids = document.querySelectorAll<HTMLElement>("[data-swarm-rows]");
+    for (const grid of grids) {
+      if (grid.dataset.swarmState) continue;
+      const cards = Array.from(
+        grid.querySelectorAll<HTMLElement>(":scope > article"),
+      );
+      const rows = new Set(cards.map((card) => card.offsetTop));
+      if (rows.size <= 1) {
+        grid.dataset.swarmSection = grid.dataset.swarmRows;
+      } else {
+        // A responsive grid can stack on mobile. Keep its existing grid items
+        // and CSS selectors intact, with a separate clock for each visible card.
+        const hidden = getComputedStyle(grid).opacity === "0";
+        cards.forEach((card, i) => {
+          card.dataset.swarmSection = grid.dataset.swarmRows + "-" + (i + 1);
+          card.dataset.swarmState = hidden ? "idle" : "completed";
+        });
+        grid.dataset.swarmState = "group";
+      }
+    }
     const sections = Array.from(
       document.querySelectorAll<HTMLElement>("[data-swarm-section]"),
     );
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const active = running.current;
-    const triggers: ScrollTrigger[] = [];
+    const triggers = new Map<HTMLElement, ScrollTrigger>();
     const stopAll = () => active.forEach((stop) => stop());
     function complete(el: HTMLElement) {
       el.dataset.swarmState = "completed";
       active.delete(el);
+      triggers.get(el)?.kill();
+      triggers.delete(el);
     }
     function showAll() {
       stopAll();
@@ -34,7 +57,12 @@ export default function SwarmRebuild({
     function start(section: HTMLElement) {
       if (section.dataset.swarmState !== "idle") return;
       const rect = section.getBoundingClientRect();
-      if (rect.top >= innerHeight || rect.bottom <= 0) return;
+      // Edge contact and zero-area boxes are not visible intersections.
+      if (
+        Math.min(rect.bottom, innerHeight) <= Math.max(rect.top, 0) ||
+        Math.min(rect.right, innerWidth) <= Math.max(rect.left, 0)
+      )
+        return;
       try {
         const stop = buildSwarm(section, { cursorCount, intensity }, () =>
           complete(section),
@@ -52,7 +80,7 @@ export default function SwarmRebuild({
     function focus(event: FocusEvent) {
       if (!(event.target instanceof Element)) return;
       const section = event.target.closest<HTMLElement>("[data-swarm-section]");
-      if (section) {
+      if (section && section.dataset.swarmState !== "completed") {
         active.get(section)?.();
         complete(section);
       }
@@ -83,16 +111,16 @@ export default function SwarmRebuild({
             continue;
           }
           section.dataset.swarmState = "idle";
-          triggers.push(
-            ScrollTrigger.create({
-              trigger: section,
-              start: "top bottom",
-              end: "bottom top",
-              onEnter: () => start(section),
-              onEnterBack: () => start(section),
-              onRefresh: () => start(section),
-            }),
-          );
+          const trigger = ScrollTrigger.create({
+            id: "swarm-" + section.dataset.swarmSection,
+            trigger: section,
+            start: "top bottom",
+            end: "bottom top",
+            onEnter: () => start(section),
+            onEnterBack: () => start(section),
+            onRefresh: () => start(section),
+          });
+          triggers.set(section, trigger);
         }
         checkViewport();
       } catch (error) {
